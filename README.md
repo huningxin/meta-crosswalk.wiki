@@ -15,24 +15,24 @@ Checkout the `meta-crosswalk` to local folder, assuming `/path/to/meta-crosswalk
 
 Add the `meta-crosswalk` layer to `/path/to/ostro-os-xt/build/conf/bblayers.conf`
 ```bitbake
-	OSTRO_LAYERS += "/path/to/meta-crosswalk"
+OSTRO_LAYERS += "/path/to/meta-crosswalk"
 ```
 
 In `/path/to/ostro-os-xt/build/conf/local.conf`:
 
 Add Crosswalk security flags configuration include file
 ```bitbake
-    require /path/to/meta-crosswalk/conf/distro/include/ostro-xt-security-flags.inc
+require /path/to/meta-crosswalk/conf/distro/include/ostro-xt-security-flags.inc
 ```
 
 Add Crosswalk dependent recipes as supported recipes
 ```bitbake
-    SUPPORTED_RECIPES_append = "/path/to/meta-crosswalk/conf/distro/include/ostro-xt-supported-recipes.txt"
+SUPPORTED_RECIPES_append = "/path/to/meta-crosswalk/conf/distro/include/ostro-xt-supported-recipes.txt"
 ```
 
 Install Crosswalk into Ostro™ OS XT image
 ```bitbake
-    OSTRO_IMAGE_EXTRA_INSTALL_append = "crosswalk"
+OSTRO_IMAGE_EXTRA_INSTALL_append = "crosswalk"
 ```
 
 Build the Ostro™ OS XT image again and install the image to supported IoT device, e.g. [Intel® Joule™ Module](https://software.intel.com/en-us/iot/hardware/joule). After device boots to desktop, launch Crosswalk app by
