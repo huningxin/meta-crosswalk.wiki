@@ -9,8 +9,10 @@ This layer adds the packages necessary for adding support for [Crosswalk Project
 Usages
 =====
 ### Ostro™ OS XT
+#### Build Ostro™ OS XT image
 Please refer to [Building Ostro™ OS XT](https://github.com/ostroproject/ostro-os-xt#building-ostro-tm-os-xt) to setup and build the base Ostro™ OS XT image, assuming the `ostro-os-xt` is checked out at `/path/to/ostro-os-xt` folder.
 
+#### Build Ostro™ OS XT image with Crosswalk layer
 Checkout the `meta-crosswalk` to local folder, assuming `/path/to/meta-crosswalk`.
 
 Add the `meta-crosswalk` layer to `/path/to/ostro-os-xt/build/conf/bblayers.conf`
@@ -20,22 +22,27 @@ OSTRO_LAYERS += "/path/to/meta-crosswalk"
 
 In `/path/to/ostro-os-xt/build/conf/local.conf`:
 
-Add Crosswalk security flags configuration include file
+Add Crosswalk security flags configuration include file by adding
 ```bitbake
 require /path/to/meta-crosswalk/conf/distro/include/ostro-xt-security-flags.inc
 ```
 
-Add Crosswalk dependent recipes as supported recipes
+Add Crosswalk dependent recipes as supported recipes by adding
 ```bitbake
 SUPPORTED_RECIPES_append = "/path/to/meta-crosswalk/conf/distro/include/ostro-xt-supported-recipes.txt"
 ```
 
-Install Crosswalk into Ostro™ OS XT image
+Install Crosswalk into Ostro™ OS XT image by adding
 ```bitbake
 OSTRO_IMAGE_EXTRA_INSTALL_append = "crosswalk"
 ```
 
-Build the Ostro™ OS XT image again and install the image to supported IoT device, e.g. [Intel® Joule™ Module](https://software.intel.com/en-us/iot/hardware/joule). After device boots to desktop, launch Crosswalk app by
+Build the Ostro™ OS XT image again. It would produces the image with Crosswalk binary.
+
+#### Launch Crosswalk on Ostro™ OS XT image
+Please refer to [Installation onto platform's internal storage](https://github.com/ostroproject/ostro-os-xt#installation-onto-platforms-internal-storage) of Ostro™ OS XT to install the image to supported IoT device, e.g. [Intel® Joule™ Module](https://software.intel.com/en-us/iot/hardware/joule). 
+
+After device boots to desktop, launch Crosswalk app by
 ```
 $ xwalk /path/to/app/manifest.json
 ```
