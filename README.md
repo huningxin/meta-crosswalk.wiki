@@ -9,7 +9,7 @@ This layer adds the packages necessary for adding support for [Crosswalk Project
 Usages
 =====
 ### Ostro™ OS XT
-Please refer to [Building Ostro™ OS XT](https://github.com/ostroproject/ostro-os-xt#building-ostro-tm-os-xt) to setup and build the base Ostro™ OS XT image. Assume the `ostro-os-xt` is checked out at `/path/to/ostro-os-xt` folder.
+Please refer to [Building Ostro™ OS XT](https://github.com/ostroproject/ostro-os-xt#building-ostro-tm-os-xt) to setup and build the base Ostro™ OS XT image, assuming the `ostro-os-xt` is checked out at `/path/to/ostro-os-xt` folder.
 
 Checkout the `meta-crosswalk` to local folder, assuming `/path/to/meta-crosswalk`.
 
@@ -34,6 +34,12 @@ Install Crosswalk into Ostro™ OS XT image
 ```bitbake
     OSTRO_IMAGE_EXTRA_INSTALL_append = "crosswalk"
 ```
+
+Build the Ostro™ OS XT image again and install the image to supported IoT device, e.g. [Intel® Joule™ Module](https://software.intel.com/en-us/iot/hardware/joule). After device boots to desktop, launch Crosswalk app by
+```
+$ xwalk /path/to/app/manifest.json
+```
+
 License
 =======
 Please see the LICENSE file for more information.
